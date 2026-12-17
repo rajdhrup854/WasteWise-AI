@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WasteWise AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>WasteWise <span>AI</span></h1>
+            <p>Smart Food Waste Management</p>
+        </div>
+        <div class="tag">Sustainable Inventory</div>
+    </header>
+
+    <section class="welcome">
+        <h2>Food Inventory Dashboard</h2>
+        <p>Track expiry dates. Reduce food waste. Make smarter decisions.</p>
+    </section>
+
+    <section class="stats">
+        <div class="card">
+            <p>Total Items</p>
+            <h2 id="totalItems">0</h2>
+        </div>
+        <div class="card">
+            <p>Expiring Soon</p>
+            <h2 id="expiringItems">0</h2>
+        </div>
+        <div class="card">
+            <p>Expired Items</p>
+            <h2 id="expiredItems">0</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Add Food Item</h2>
+
+        <form id="itemForm">
+            <input type="text" id="name" placeholder="Food item name" required>
+            <input type="number" id="quantity" placeholder="Quantity (kg)" min="0.01" step="0.01" required>
+            <input type="date" id="expiry" required>
+
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option>Vegetables</option>
+                <option>Fruits</option>
+                <option>Dairy</option>
+                <option>Grains</option>
+                <option>Other</option>
+            </select>
+
+            <button type="submit">Add Item</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Food Inventory</h2>
+        <div id="inventory" class="inventory">
+            Loading inventory...
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>WasteWise Intelligence</h2>
+        <p id="insights">Your food inventory insights will appear here.</p>
+        <button id="analyzeBtn">Analyze Inventory</button>
+    </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script src="/static/js/script.js"></script>
+</body>
+</html>
